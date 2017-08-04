@@ -45,4 +45,52 @@
   <add name="Sitecore.Services.Token.SecurityKey" connectionString="key=GHUwnYMxb75Td25yqyVdQQ8QQ8RzBG6T" />
 </connectionStrings>
 ```
-## Step 3 - Obtain
+## Step 3 - Consuming Web API
+### Obtains a JWT authorisation token
+```javascript
+var settings = {
+  "async": true,
+  "crossDomain": true,
+  "url": "https://sitecorex.local/sitecore/api/ssc/auth/login",
+  "method": "POST",
+  "headers": {
+    "content-type": "application/x-www-form-urlencoded",
+    "cache-control": "no-cache"
+  },
+  "data": {
+    "username": "admin",
+    "password": "b",
+    "domain": "sitecore"
+  }
+}
+
+$.ajax(settings).done(function (response) {
+  console.log(response);
+});
+```
+Sitecore retuns a token like
+```json
+{
+    "token": "eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJVc2VyIjoic2l0ZWNvcmVcXGFkbWluIiwiaXNzIjoiU2l0ZWNvcmUiLCJleHAiOjE1MDE4NDYyNDgsIm5iZiI6MTUwMTg0NTA0OH0.Fo9GqGV_WVORSTQa7Rha0qPUkY6Ve7FNgCEl6wLGpIg"
+}
+```
+### Calls Web API with the token
+```javascript
+var settings = {
+  "async": true,
+  "crossDomain": true,
+  "url": "http://sitecorex.local/api/v1/test",
+  "method": "GET",
+  "headers": {
+    "token": "eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJVc2VyIjoic2l0ZWNvcmVcXGFkbWluIiwiaXNzIjoiU2l0ZWNvcmUiLCJleHAiOjE1MDE4NDYyNDgsIm5iZiI6MTUwMTg0NTA0OH0.Fo9GqGV_WVORSTQa7Rha0qPUkY6Ve7FNgCEl6wLGpIg",
+    "cache-control": "no-cache"
+  }
+}
+
+$.ajax(settings).done(function (response) {
+  console.log(response);
+});
+```
+***
+#### References
+1. [JWT.io](https://jwt.io/)
