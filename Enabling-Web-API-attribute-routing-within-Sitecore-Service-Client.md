@@ -1,0 +1,1 @@
+Sitecore has declared that Web API attribute routing is supported since 8.1 intitial release. Unfortunately, it is not working until 8.2.170614 (8.2 Update-4).
